@@ -68,6 +68,29 @@
   .power-name { font-weight:750; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .power-meta { color:var(--muted); font-size:.72rem; margin-top:.05rem; }
   .power-score { color:var(--accent-2); font-weight:850; font-size:.85rem; }
+  .compare-panel { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:1rem; margin:1rem 0 1.5rem; }
+  .compare-head { display:flex; flex-wrap:wrap; gap:.75rem; align-items:flex-end; margin-bottom:.9rem; }
+  .compare-head h2 { margin:0; font-size:.82rem; text-transform:uppercase; letter-spacing:1.5px;
+    color:var(--accent); }
+  .compare-field { min-width:190px; flex:1; }
+  .compare-field label { display:block; color:var(--muted); font-size:.72rem; text-transform:uppercase;
+    letter-spacing:1px; margin-bottom:.25rem; }
+  .compare-field select { width:100%; background:var(--panel-2); border:1px solid var(--line);
+    color:var(--text); border-radius:8px; padding:.55rem .7rem; font-size:.9rem; }
+  .comparison-grid { display:grid; grid-template-columns:1fr 140px 1fr; gap:.6rem; align-items:stretch; }
+  .compare-team { background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:.85rem; }
+  .compare-team .team-title { display:flex; align-items:center; gap:.65rem; margin-bottom:.7rem; }
+  .compare-team img { width:42px; height:42px; object-fit:contain; flex:none; }
+  .compare-team h3 { margin:0; font-size:1rem; }
+  .compare-team .record { color:var(--muted); font-size:.78rem; margin-top:.1rem; }
+  .compare-labels { display:grid; gap:.35rem; padding:.85rem 0; color:var(--muted);
+    text-align:center; font-size:.73rem; text-transform:uppercase; letter-spacing:.8px; }
+  .compare-stat { display:flex; justify-content:space-between; gap:.6rem; padding:.35rem 0;
+    border-top:1px solid rgba(255,255,255,.06); font-size:.9rem; }
+  .compare-stat:first-child { border-top:none; }
+  .compare-stat span:first-child { color:var(--muted); }
+  .compare-stat .edge { color:var(--good); font-weight:850; }
 
   .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
     gap:.85rem; margin-bottom:1.5rem; }
@@ -90,6 +113,12 @@
   .pill { display:inline-block; font-size:.7rem; font-weight:700; padding:2px 8px;
     border-radius:20px; background:var(--panel-2); color:var(--accent-2);
     border:1px solid var(--line); margin-top:.5rem; }
+  .badges { display:flex; flex-wrap:wrap; gap:.35rem; margin:.1rem 0 .75rem; }
+  .badge { display:inline-flex; align-items:center; gap:.25rem; font-size:.66rem; font-weight:850;
+    letter-spacing:.45px; text-transform:uppercase; border-radius:999px; padding:.18rem .48rem;
+    border:1px solid var(--line); background:var(--panel-2); color:var(--muted); }
+  .badge.good { color:var(--good); border-color:rgba(46,204,113,.35); background:rgba(46,204,113,.08); }
+  .badge.warn { color:var(--bad); border-color:rgba(231,76,60,.35); background:rgba(231,76,60,.08); }
 
   .table-wrap { background:var(--panel); border:1px solid var(--line);
     border-radius:12px; overflow-x:auto; }
@@ -143,6 +172,20 @@
   .team-hero .sub { color:var(--muted); font-size:.85rem; }
   .team-hero .rec { margin-left:auto; text-align:right; }
   .team-hero .rec .big { font-size:1.8rem; font-weight:800; }
+  .rank-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:.75rem; margin-bottom:1.25rem; }
+  .rank-tile { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:.9rem 1rem; }
+  .rank-tile .label { color:var(--muted); font-size:.72rem; text-transform:uppercase; letter-spacing:1px; }
+  .rank-tile .value { font-size:1.7rem; font-weight:900; margin:.2rem 0; }
+  .rank-tile .sub { color:var(--muted); font-size:.78rem; }
+  .scorers { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:.75rem;
+    margin-bottom:1.5rem; }
+  .scorer-card { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:.9rem 1rem; }
+  .scorer-card .slot { color:var(--accent-2); font-size:.75rem; font-weight:850; margin-bottom:.35rem; }
+  .scorer-card .name { font-size:1rem; font-weight:800; margin-bottom:.35rem; }
+  .scorer-card .line { color:var(--muted); font-size:.82rem; }
   .stat-blocks { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
     gap:1rem; margin-bottom:1.5rem; }
   .block { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:1rem 1.25rem; }
@@ -154,7 +197,10 @@
     padding:.5rem 1rem; cursor:pointer; font-weight:600; margin-bottom:1rem; }
   .back-btn:hover { border-color:var(--accent); }
   .hidden { display:none; }
-  @media (max-width:900px) { .insights { grid-template-columns:1fr; } }
+  @media (max-width:900px) {
+    .insights, .comparison-grid { grid-template-columns:1fr; }
+    .compare-labels { display:none; }
+  }
 </style>
 </head>
 <body>
@@ -298,6 +344,7 @@ const state = {
   league:"nba", view:"league", teamId:null,
   table:"basic", search:"", filter:"all",
   sort:{ key:"pct", dir:-1 },
+  compare:{ a:null, b:null },
   snap:{ nfl:null, nba:null }, error:{ nfl:null, nba:null },
 };
 
@@ -371,6 +418,7 @@ function renderLeague(snap){
       <button class="reset-link" id="resetPersonal">Reset my ${state.league==="nfl"?"rankings":"tiers"}</button>
     </div>
     ${state.league === "nba" ? renderNbaInsights(snap) : ""}
+    ${state.league === "nba" ? renderTeamComparison(snap) : ""}
     <div class="section-title">Teams</div>
     <div class="cards" id="cards"></div>
     <div class="section-title" id="tableTitle">${state.table==="basic"?"Basic":"Advanced"} Stats</div>
@@ -419,6 +467,7 @@ function renderCards(){
     const badge = pv!=="" ? `<span class="pill">${state.league==="nfl"?"My Rank #":"Tier "}${pv}</span>` : "";
     const logo = t.logo ? `<img class="logo" src="${t.logo}" alt="">` : `<div class="abbr">${t.abbr}</div>`;
     const lines = def.cardLines(t).map(([k,v])=>`<div class="row"><span>${k}</span><span>${v}</span></div>`).join("");
+    const trend = state.league === "nba" ? trendBadges(t, snap).join("") : "";
     return `<div class="card" data-team="${t.id}">
       <div class="card-top">
         ${logo}
@@ -428,6 +477,7 @@ function renderCards(){
           <div class="rec">${t.record.w}-${t.record.l}${t.record.t?("-"+t.record.t):""}</div>
         </div>
       </div>
+      ${trend ? `<div class="badges">${trend}</div>` : ""}
       <div class="rows">${lines}</div>${badge}</div>`;
   }).join("");
 }
@@ -495,6 +545,88 @@ function powerRankings(snap){
   }).sort((a,b) => b.score - a.score);
 }
 
+function renderTeamComparison(snap){
+  ensureCompareDefaults(snap);
+  const a = snap.teams.find(t => t.id === state.compare.a) ?? snap.teams[0];
+  const b = snap.teams.find(t => t.id === state.compare.b) ?? snap.teams[1] ?? snap.teams[0];
+  const options = snap.teams
+    .slice()
+    .sort((x,y) => x.name.localeCompare(y.name))
+    .map(t => `<option value="${t.id}">${t.name}</option>`)
+    .join("");
+  const rows = [
+    ["Record", teamRecord(a), teamRecord(b), compareRecord(a, b)],
+    ["Net Rating", signed1(a.advanced.netRating), signed1(b.advanced.netRating), compareValue(a.advanced.netRating, b.advanced.netRating, false)],
+    ["Off Rating", f1(a.offense.offRating), f1(b.offense.offRating), compareValue(a.offense.offRating, b.offense.offRating, false)],
+    ["Def Rating", f1(a.defense.defRating), f1(b.defense.defRating), compareValue(a.defense.defRating, b.defense.defRating, true)],
+    ["Pace", f1(a.advanced.pace), f1(b.advanced.pace), compareValue(a.advanced.pace, b.advanced.pace, false)],
+    ["TS%", pct(a.advanced.tsPct), pct(b.advanced.tsPct), compareValue(a.advanced.tsPct, b.advanced.tsPct, false)],
+  ];
+  const side = (team, sideKey) => `<div class="compare-team">
+    <div class="team-title">${team.logo ? `<img src="${team.logo}" alt="">` : ""}
+      <div><h3>${team.name}</h3><div class="record">${team.conference} · ${teamRecord(team)}</div></div>
+    </div>
+    ${rows.map(([label, left, right, winner]) => {
+      const value = sideKey === "a" ? left : right;
+      const edge = winner === sideKey ? "edge" : "";
+      return `<div class="compare-stat"><span>${label}</span><strong class="${edge}">${value}</strong></div>`;
+    }).join("")}
+  </div>`;
+
+  return `<section class="compare-panel">
+    <div class="compare-head">
+      <h2>Team Comparison</h2>
+      <div class="spacer"></div>
+      <div class="compare-field"><label for="compareA">Team A</label><select id="compareA">${options}</select></div>
+      <div class="compare-field"><label for="compareB">Team B</label><select id="compareB">${options}</select></div>
+    </div>
+    <div class="comparison-grid">
+      ${side(a, "a")}
+      <div class="compare-labels">${rows.map(([label]) => `<div>${label}</div>`).join("")}</div>
+      ${side(b, "b")}
+    </div>
+  </section>`;
+}
+
+function ensureCompareDefaults(snap){
+  if (!state.compare.a || !snap.teams.some(t => t.id === state.compare.a)) {
+    state.compare.a = powerRankings(snap)[0]?.team.id ?? snap.teams[0]?.id ?? null;
+  }
+  if (!state.compare.b || state.compare.b === state.compare.a || !snap.teams.some(t => t.id === state.compare.b)) {
+    state.compare.b = powerRankings(snap).find(r => r.team.id !== state.compare.a)?.team.id ?? snap.teams[1]?.id ?? state.compare.a;
+  }
+}
+
+function trendBadges(team, snap){
+  const netRank = rankBy(snap.teams, t => t.advanced.netRating, false).get(team.id);
+  const badges = [];
+  if (team.offense.rank <= 5) badges.push(`<span class="badge good">Top 5 Off</span>`);
+  if (team.defense.rank <= 5) badges.push(`<span class="badge good">Top 5 Def</span>`);
+  if (netRank <= 10) badges.push(`<span class="badge good">Top 10 Net</span>`);
+  if (team.defense.rank >= snap.teams.length - 4) badges.push(`<span class="badge warn">Bottom 5 Def</span>`);
+  return badges;
+}
+
+function rankBy(items, accessor, asc){
+  const map = new Map();
+  items
+    .map(item => ({ item, v: accessor(item) }))
+    .filter(x => typeof x.v === "number")
+    .sort((a,b) => asc ? a.v - b.v : b.v - a.v)
+    .forEach((x,i) => map.set(x.item.id, i + 1));
+  return map;
+}
+
+function compareValue(a, b, lowerBetter){
+  if (typeof a !== "number" || typeof b !== "number" || a === b) return "";
+  return lowerBetter ? (a < b ? "a" : "b") : (a > b ? "a" : "b");
+}
+function compareRecord(a, b){
+  if (a.record.pct === b.record.pct) return "";
+  return a.record.pct > b.record.pct ? "a" : "b";
+}
+function teamRecord(t){ return `${t.record.w}-${t.record.l}${t.record.t ? "-" + t.record.t : ""}`; }
+
 function renderTable(){
   const def = COLUMNS[state.league];
   const cols = [{key:"name",label:"Team",name:true}, ...def[state.table], {key:"__personal",label:def.personal.label,personal:true}];
@@ -555,6 +687,22 @@ function wireLeagueEvents(){
   document.getElementById("cards").addEventListener("click", e=>{
     const card=e.target.closest("[data-team]"); if(card) openTeam(card.dataset.team);
   });
+  const compareA = document.getElementById("compareA");
+  const compareB = document.getElementById("compareB");
+  if (compareA && compareB) {
+    compareA.value = state.compare.a;
+    compareB.value = state.compare.b;
+    compareA.addEventListener("change", e => {
+      state.compare.a = e.target.value;
+      if (state.compare.a === state.compare.b) state.compare.b = state.snap.nba.teams.find(t => t.id !== state.compare.a)?.id ?? state.compare.a;
+      renderLeague(state.snap.nba);
+    });
+    compareB.addEventListener("change", e => {
+      state.compare.b = e.target.value;
+      if (state.compare.a === state.compare.b) state.compare.a = state.snap.nba.teams.find(t => t.id !== state.compare.b)?.id ?? state.compare.b;
+      renderLeague(state.snap.nba);
+    });
+  }
   document.getElementById("resetPersonal").addEventListener("click", ()=>{
     if (confirm(`Reset all your ${state.league==="nfl"?"rankings":"tiers"} for ${state.league.toUpperCase()}?`)){
       delete personal[state.league]; savePersonal(); renderLeague(state.snap[state.league]);
@@ -571,10 +719,24 @@ function renderTeamPage(snap){
   const t = snap.teams.find(x=>x.id===state.teamId);
   if (!t) return backToLeague();
   const players = snap.players.filter(p=>p.teamId===t.id);
+  const netRank = state.league === "nba" ? rankBy(snap.teams, x => x.advanced.netRating, false).get(t.id) : null;
+  const topScorers = state.league === "nba"
+    ? players.slice().sort((a,b) => (b.stats.ppg ?? 0) - (a.stats.ppg ?? 0)).slice(0, 3)
+    : [];
 
   const logo = t.logo ? `<img src="${t.logo}" alt="">` : "";
   const block = (title, rows) => `<div class="block"><h3>${title}</h3>${
     rows.map(([k,v])=>`<div class="line"><span>${k}</span><span>${v}</span></div>`).join("")}</div>`;
+  const rankTile = (label, rank, sub) => `<div class="rank-tile">
+    <div class="label">${label}</div><div class="value">#${rank ?? "—"}</div><div class="sub">${sub}</div>
+  </div>`;
+  const scorers = topScorers.length ? `<div class="section-title">Top Scorers</div>
+    <div class="scorers">${topScorers.map((p, i) => `<div class="scorer-card">
+      <div class="slot">#${i + 1}</div>
+      <div class="name">${escapeHtml(p.name)}</div>
+      <div class="line">${f1(p.stats.ppg)} PPG · ${f1(p.stats.rpg)} RPG · ${f1(p.stats.apg)} APG</div>
+      <div class="line">${pct(p.stats.tsPct)} TS · ${f1(p.stats.minutes)} MIN</div>
+    </div>`).join("")}</div>` : "";
 
   const offRows = state.league==="nfl"
     ? [["EPA / play", signed2(t.offense.epaPerPlay)],["Success Rate", pct(t.offense.successRate)],
@@ -598,6 +760,12 @@ function renderTeamPage(snap){
       <div class="rec"><div class="big">${t.record.w}-${t.record.l}${t.record.t?("-"+t.record.t):""}</div>
         <div class="sub">${t.record.streak||""} · PCT ${f3(t.record.pct)}</div></div>
     </div>
+    ${state.league === "nba" ? `<div class="rank-strip">
+      ${rankTile("Offense Rank", t.offense.rank, `${f1(t.offense.offRating)} ORtg`)}
+      ${rankTile("Defense Rank", t.defense.rank, `${f1(t.defense.defRating)} DRtg`)}
+      ${rankTile("Net Rating Rank", netRank, `${signed1(t.advanced.netRating)} Net`)}
+    </div>` : ""}
+    ${scorers}
     <div class="stat-blocks">
       ${block("Offense", offRows)}${block("Defense", defRows)}${block("Advanced", advRows)}
     </div>
