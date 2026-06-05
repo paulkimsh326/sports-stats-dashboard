@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-05T04:51:43.056Z",
+  "generatedAt": "2026-06-05T06:12:25.182Z",
   "leagues": {
     "nba": {
       "season": "2025-26",
@@ -9,6 +9,14 @@
         "stats.nba.com",
         "ESPN"
       ]
+    }
+  },
+  "games": {
+    "nba": {
+      "season": "2025-26",
+      "games": 14,
+      "series": 3,
+      "source": "ESPN scoreboard"
     }
   }
 }

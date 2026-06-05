@@ -19,6 +19,11 @@ export const ESPN = {
     nfl: "https://site.api.espn.com/apis/v2/sports/football/nfl/standings",
     nba: "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings",
   },
+  nbaScoreboard: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
+  nbaGamesWindow: {
+    lookbackDays: 14,
+    lookaheadDays: 45,
+  },
 };
 
 /* ---- nflverse / nflfastR (EPA + success rate via play-by-play; player stats) ----

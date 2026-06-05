@@ -1,0 +1,2581 @@
+{
+  "meta": {
+    "league": "nba",
+    "season": "2025-26",
+    "generatedAt": "2026-06-05T06:12:25.178Z",
+    "source": "ESPN scoreboard",
+    "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?limit=1000&dates=20260522-20260720",
+    "window": {
+      "from": "20260522",
+      "to": "20260720"
+    }
+  },
+  "series": [
+    {
+      "key": "playoff:18-24",
+      "type": "playoff",
+      "title": "Playoff Series",
+      "summary": "NY leads series 1-0",
+      "completed": false,
+      "totalGames": 7,
+      "competitors": [
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "wins": 0,
+          "ties": 0
+        },
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "wins": 1,
+          "ties": 0
+        }
+      ],
+      "games": [
+        "401859963",
+        "401859964",
+        "401859965",
+        "401859966",
+        "401859967",
+        "401859968",
+        "401859969"
+      ],
+      "lastUpdatedGameDate": "2026-06-20T00:30Z"
+    },
+    {
+      "key": "playoff:24-25",
+      "type": "playoff",
+      "title": "Playoff Series",
+      "summary": "SA wins series 4-3",
+      "completed": true,
+      "totalGames": 7,
+      "competitors": [
+        {
+          "id": "25",
+          "abbr": "OKC",
+          "name": "Oklahoma City Thunder",
+          "wins": 3,
+          "ties": 0
+        },
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "wins": 4,
+          "ties": 0
+        }
+      ],
+      "games": [
+        "401873199",
+        "401873200",
+        "401873201",
+        "401873202",
+        "401873203"
+      ],
+      "lastUpdatedGameDate": "2026-05-31T00:00Z"
+    },
+    {
+      "key": "playoff:18-5",
+      "type": "playoff",
+      "title": "Playoff Series",
+      "summary": "NY wins series 4-0",
+      "completed": true,
+      "totalGames": 7,
+      "competitors": [
+        {
+          "id": "5",
+          "abbr": "CLE",
+          "name": "Cleveland Cavaliers",
+          "wins": 0,
+          "ties": 0
+        },
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "wins": 4,
+          "ties": 0
+        }
+      ],
+      "games": [
+        "401873343",
+        "401873344"
+      ],
+      "lastUpdatedGameDate": "2026-05-26T00:00Z"
+    }
+  ],
+  "games": [
+    {
+      "id": "401873199",
+      "date": "2026-05-23T00:30Z",
+      "name": "Oklahoma City Thunder at San Antonio Spurs",
+      "shortName": "OKC @ SA",
+      "note": "West Finals - Game 3",
+      "venue": "Frost Bank Center",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "12:00"
+      },
+      "home": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "home",
+        "score": 108,
+        "winner": false,
+        "record": "62-20"
+      },
+      "away": {
+        "id": "25",
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "shortName": "Thunder",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+        "homeAway": "away",
+        "score": 123,
+        "winner": true,
+        "record": "64-18"
+      },
+      "teams": [
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "home",
+          "score": 108,
+          "winner": false,
+          "record": "62-20"
+        },
+        {
+          "id": "25",
+          "abbr": "OKC",
+          "name": "Oklahoma City Thunder",
+          "shortName": "Thunder",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+          "homeAway": "away",
+          "score": 123,
+          "winner": true,
+          "record": "64-18"
+        }
+      ],
+      "series": {
+        "key": "playoff:24-25",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "OKC leads series 2-1",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 1,
+            "ties": 0
+          },
+          {
+            "id": "25",
+            "abbr": "OKC",
+            "name": "Oklahoma City Thunder",
+            "wins": 2,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401873343",
+      "date": "2026-05-24T00:00Z",
+      "name": "New York Knicks at Cleveland Cavaliers",
+      "shortName": "NY @ CLE",
+      "note": "East Finals - Game 3",
+      "venue": "Rocket Arena",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "5",
+        "abbr": "CLE",
+        "name": "Cleveland Cavaliers",
+        "shortName": "Cavaliers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+        "homeAway": "home",
+        "score": 108,
+        "winner": false,
+        "record": "52-30"
+      },
+      "away": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "away",
+        "score": 121,
+        "winner": true,
+        "record": "53-29"
+      },
+      "teams": [
+        {
+          "id": "5",
+          "abbr": "CLE",
+          "name": "Cleveland Cavaliers",
+          "shortName": "Cavaliers",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+          "homeAway": "home",
+          "score": 108,
+          "winner": false,
+          "record": "52-30"
+        },
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "away",
+          "score": 121,
+          "winner": true,
+          "record": "53-29"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-5",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 3-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "5",
+            "abbr": "CLE",
+            "name": "Cleveland Cavaliers",
+            "wins": 0,
+            "ties": 0
+          },
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 3,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401873200",
+      "date": "2026-05-25T00:00Z",
+      "name": "Oklahoma City Thunder at San Antonio Spurs",
+      "shortName": "OKC @ SA",
+      "note": "West Finals - Game 4",
+      "venue": "Frost Bank Center",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "home",
+        "score": 103,
+        "winner": true,
+        "record": "62-20"
+      },
+      "away": {
+        "id": "25",
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "shortName": "Thunder",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+        "homeAway": "away",
+        "score": 82,
+        "winner": false,
+        "record": "64-18"
+      },
+      "teams": [
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "home",
+          "score": 103,
+          "winner": true,
+          "record": "62-20"
+        },
+        {
+          "id": "25",
+          "abbr": "OKC",
+          "name": "Oklahoma City Thunder",
+          "shortName": "Thunder",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+          "homeAway": "away",
+          "score": 82,
+          "winner": false,
+          "record": "64-18"
+        }
+      ],
+      "series": {
+        "key": "playoff:24-25",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "Series tied 2-2",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 2,
+            "ties": 0
+          },
+          {
+            "id": "25",
+            "abbr": "OKC",
+            "name": "Oklahoma City Thunder",
+            "wins": 2,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401873344",
+      "date": "2026-05-26T00:00Z",
+      "name": "New York Knicks at Cleveland Cavaliers",
+      "shortName": "NY @ CLE",
+      "note": "East Finals - Game 4",
+      "venue": "Rocket Arena",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "12:00"
+      },
+      "home": {
+        "id": "5",
+        "abbr": "CLE",
+        "name": "Cleveland Cavaliers",
+        "shortName": "Cavaliers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+        "homeAway": "home",
+        "score": 93,
+        "winner": false,
+        "record": "52-30"
+      },
+      "away": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "away",
+        "score": 130,
+        "winner": true,
+        "record": "53-29"
+      },
+      "teams": [
+        {
+          "id": "5",
+          "abbr": "CLE",
+          "name": "Cleveland Cavaliers",
+          "shortName": "Cavaliers",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+          "homeAway": "home",
+          "score": 93,
+          "winner": false,
+          "record": "52-30"
+        },
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "away",
+          "score": 130,
+          "winner": true,
+          "record": "53-29"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-5",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY wins series 4-0",
+        "completed": true,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "5",
+            "abbr": "CLE",
+            "name": "Cleveland Cavaliers",
+            "wins": 0,
+            "ties": 0
+          },
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 4,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401873201",
+      "date": "2026-05-27T00:30Z",
+      "name": "San Antonio Spurs at Oklahoma City Thunder",
+      "shortName": "SA @ OKC",
+      "note": "West Finals - Game 5",
+      "venue": "Paycom Center",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "12:00"
+      },
+      "home": {
+        "id": "25",
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "shortName": "Thunder",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+        "homeAway": "home",
+        "score": 127,
+        "winner": true,
+        "record": "64-18"
+      },
+      "away": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "away",
+        "score": 114,
+        "winner": false,
+        "record": "62-20"
+      },
+      "teams": [
+        {
+          "id": "25",
+          "abbr": "OKC",
+          "name": "Oklahoma City Thunder",
+          "shortName": "Thunder",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+          "homeAway": "home",
+          "score": 127,
+          "winner": true,
+          "record": "64-18"
+        },
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "away",
+          "score": 114,
+          "winner": false,
+          "record": "62-20"
+        }
+      ],
+      "series": {
+        "key": "playoff:24-25",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "OKC leads series 3-2",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "25",
+            "abbr": "OKC",
+            "name": "Oklahoma City Thunder",
+            "wins": 3,
+            "ties": 0
+          },
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 2,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401873202",
+      "date": "2026-05-29T00:30Z",
+      "name": "Oklahoma City Thunder at San Antonio Spurs",
+      "shortName": "OKC @ SA",
+      "note": "West Finals - Game 6",
+      "venue": "Frost Bank Center",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "12:00"
+      },
+      "home": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "home",
+        "score": 118,
+        "winner": true,
+        "record": "62-20"
+      },
+      "away": {
+        "id": "25",
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "shortName": "Thunder",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+        "homeAway": "away",
+        "score": 91,
+        "winner": false,
+        "record": "64-18"
+      },
+      "teams": [
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "home",
+          "score": 118,
+          "winner": true,
+          "record": "62-20"
+        },
+        {
+          "id": "25",
+          "abbr": "OKC",
+          "name": "Oklahoma City Thunder",
+          "shortName": "Thunder",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+          "homeAway": "away",
+          "score": 91,
+          "winner": false,
+          "record": "64-18"
+        }
+      ],
+      "series": {
+        "key": "playoff:24-25",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "Series tied 3-3",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 3,
+            "ties": 0
+          },
+          {
+            "id": "25",
+            "abbr": "OKC",
+            "name": "Oklahoma City Thunder",
+            "wins": 3,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401873203",
+      "date": "2026-05-31T00:00Z",
+      "name": "San Antonio Spurs at Oklahoma City Thunder",
+      "shortName": "SA @ OKC",
+      "note": "West Finals - Game 7",
+      "venue": "Paycom Center",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "25",
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "shortName": "Thunder",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+        "homeAway": "home",
+        "score": 103,
+        "winner": false,
+        "record": "64-18"
+      },
+      "away": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "away",
+        "score": 111,
+        "winner": true,
+        "record": "62-20"
+      },
+      "teams": [
+        {
+          "id": "25",
+          "abbr": "OKC",
+          "name": "Oklahoma City Thunder",
+          "shortName": "Thunder",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+          "homeAway": "home",
+          "score": 103,
+          "winner": false,
+          "record": "64-18"
+        },
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "away",
+          "score": 111,
+          "winner": true,
+          "record": "62-20"
+        }
+      ],
+      "series": {
+        "key": "playoff:24-25",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "SA wins series 4-3",
+        "completed": true,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "25",
+            "abbr": "OKC",
+            "name": "Oklahoma City Thunder",
+            "wins": 3,
+            "ties": 0
+          },
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 4,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401859963",
+      "date": "2026-06-04T00:30Z",
+      "name": "New York Knicks at San Antonio Spurs",
+      "shortName": "NY @ SA",
+      "note": "NBA Finals - Game 1",
+      "venue": "Frost Bank Center",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "home",
+        "score": 95,
+        "winner": false,
+        "record": "62-20"
+      },
+      "away": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "away",
+        "score": 105,
+        "winner": true,
+        "record": "53-29"
+      },
+      "teams": [
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "home",
+          "score": 95,
+          "winner": false,
+          "record": "62-20"
+        },
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "away",
+          "score": 105,
+          "winner": true,
+          "record": "53-29"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-24",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 1-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 0,
+            "ties": 0
+          },
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 1,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401859964",
+      "date": "2026-06-06T00:30Z",
+      "name": "New York Knicks at San Antonio Spurs",
+      "shortName": "NY @ SA",
+      "note": "NBA Finals - Game 2",
+      "venue": "Frost Bank Center",
+      "neutralSite": false,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Fri, June 5th at 8:30 PM EDT",
+        "shortDetail": "6/5 - 8:30 PM EDT",
+        "period": 0,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "home",
+        "score": 0,
+        "winner": false,
+        "record": "62-20"
+      },
+      "away": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "away",
+        "score": 0,
+        "winner": false,
+        "record": "53-29"
+      },
+      "teams": [
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "home",
+          "score": 0,
+          "winner": false,
+          "record": "62-20"
+        },
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "away",
+          "score": 0,
+          "winner": false,
+          "record": "53-29"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-24",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 1-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 0,
+            "ties": 0
+          },
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 1,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401859965",
+      "date": "2026-06-09T00:30Z",
+      "name": "San Antonio Spurs at New York Knicks",
+      "shortName": "SA @ NY",
+      "note": "NBA Finals - Game 3",
+      "venue": "Madison Square Garden",
+      "neutralSite": false,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Mon, June 8th at 8:30 PM EDT",
+        "shortDetail": "6/8 - 8:30 PM EDT",
+        "period": 0,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "home",
+        "score": 0,
+        "winner": false,
+        "record": "53-29"
+      },
+      "away": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "away",
+        "score": 0,
+        "winner": false,
+        "record": "62-20"
+      },
+      "teams": [
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "home",
+          "score": 0,
+          "winner": false,
+          "record": "53-29"
+        },
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "away",
+          "score": 0,
+          "winner": false,
+          "record": "62-20"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-24",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 1-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 1,
+            "ties": 0
+          },
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 0,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401859966",
+      "date": "2026-06-11T00:30Z",
+      "name": "San Antonio Spurs at New York Knicks",
+      "shortName": "SA @ NY",
+      "note": "NBA Finals - Game 4",
+      "venue": "Madison Square Garden",
+      "neutralSite": false,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Wed, June 10th at 8:30 PM EDT",
+        "shortDetail": "6/10 - 8:30 PM EDT",
+        "period": 0,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "home",
+        "score": 0,
+        "winner": false,
+        "record": "53-29"
+      },
+      "away": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "away",
+        "score": 0,
+        "winner": false,
+        "record": "62-20"
+      },
+      "teams": [
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "home",
+          "score": 0,
+          "winner": false,
+          "record": "53-29"
+        },
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "away",
+          "score": 0,
+          "winner": false,
+          "record": "62-20"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-24",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 1-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 1,
+            "ties": 0
+          },
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 0,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401859967",
+      "date": "2026-06-14T00:30Z",
+      "name": "New York Knicks at San Antonio Spurs",
+      "shortName": "NY @ SA",
+      "note": "NBA Finals - Game 5 If Necessary",
+      "venue": "Frost Bank Center",
+      "neutralSite": false,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Sat, June 13th at 8:30 PM EDT",
+        "shortDetail": "6/13 - 8:30 PM EDT",
+        "period": 0,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "home",
+        "score": 0,
+        "winner": false,
+        "record": "62-20"
+      },
+      "away": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "away",
+        "score": 0,
+        "winner": false,
+        "record": "53-29"
+      },
+      "teams": [
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "home",
+          "score": 0,
+          "winner": false,
+          "record": "62-20"
+        },
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "away",
+          "score": 0,
+          "winner": false,
+          "record": "53-29"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-24",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 1-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 0,
+            "ties": 0
+          },
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 1,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401859968",
+      "date": "2026-06-17T00:30Z",
+      "name": "San Antonio Spurs at New York Knicks",
+      "shortName": "SA @ NY",
+      "note": "NBA Finals - Game 6 If Necessary",
+      "venue": "Madison Square Garden",
+      "neutralSite": false,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Tue, June 16th at 8:30 PM EDT",
+        "shortDetail": "6/16 - 8:30 PM EDT",
+        "period": 0,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "home",
+        "score": 0,
+        "winner": false,
+        "record": "53-29"
+      },
+      "away": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "away",
+        "score": 0,
+        "winner": false,
+        "record": "62-20"
+      },
+      "teams": [
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "home",
+          "score": 0,
+          "winner": false,
+          "record": "53-29"
+        },
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "away",
+          "score": 0,
+          "winner": false,
+          "record": "62-20"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-24",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 1-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 1,
+            "ties": 0
+          },
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 0,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401859969",
+      "date": "2026-06-20T00:30Z",
+      "name": "New York Knicks at San Antonio Spurs",
+      "shortName": "NY @ SA",
+      "note": "NBA Finals - Game 7 If Necessary",
+      "venue": "Frost Bank Center",
+      "neutralSite": false,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Fri, June 19th at 8:30 PM EDT",
+        "shortDetail": "6/19 - 8:30 PM EDT",
+        "period": 0,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "home",
+        "score": 0,
+        "winner": false,
+        "record": "62-20"
+      },
+      "away": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "away",
+        "score": 0,
+        "winner": false,
+        "record": "53-29"
+      },
+      "teams": [
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "home",
+          "score": 0,
+          "winner": false,
+          "record": "62-20"
+        },
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "away",
+          "score": 0,
+          "winner": false,
+          "record": "53-29"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-24",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 1-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 0,
+            "ties": 0
+          },
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 1,
+            "ties": 0
+          }
+        ]
+      }
+    }
+  ],
+  "recent": [
+    {
+      "id": "401859963",
+      "date": "2026-06-04T00:30Z",
+      "name": "New York Knicks at San Antonio Spurs",
+      "shortName": "NY @ SA",
+      "note": "NBA Finals - Game 1",
+      "venue": "Frost Bank Center",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "home",
+        "score": 95,
+        "winner": false,
+        "record": "62-20"
+      },
+      "away": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "away",
+        "score": 105,
+        "winner": true,
+        "record": "53-29"
+      },
+      "teams": [
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "home",
+          "score": 95,
+          "winner": false,
+          "record": "62-20"
+        },
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "away",
+          "score": 105,
+          "winner": true,
+          "record": "53-29"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-24",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 1-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 0,
+            "ties": 0
+          },
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 1,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401873203",
+      "date": "2026-05-31T00:00Z",
+      "name": "San Antonio Spurs at Oklahoma City Thunder",
+      "shortName": "SA @ OKC",
+      "note": "West Finals - Game 7",
+      "venue": "Paycom Center",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "25",
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "shortName": "Thunder",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+        "homeAway": "home",
+        "score": 103,
+        "winner": false,
+        "record": "64-18"
+      },
+      "away": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "away",
+        "score": 111,
+        "winner": true,
+        "record": "62-20"
+      },
+      "teams": [
+        {
+          "id": "25",
+          "abbr": "OKC",
+          "name": "Oklahoma City Thunder",
+          "shortName": "Thunder",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+          "homeAway": "home",
+          "score": 103,
+          "winner": false,
+          "record": "64-18"
+        },
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "away",
+          "score": 111,
+          "winner": true,
+          "record": "62-20"
+        }
+      ],
+      "series": {
+        "key": "playoff:24-25",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "SA wins series 4-3",
+        "completed": true,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "25",
+            "abbr": "OKC",
+            "name": "Oklahoma City Thunder",
+            "wins": 3,
+            "ties": 0
+          },
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 4,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401873202",
+      "date": "2026-05-29T00:30Z",
+      "name": "Oklahoma City Thunder at San Antonio Spurs",
+      "shortName": "OKC @ SA",
+      "note": "West Finals - Game 6",
+      "venue": "Frost Bank Center",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "12:00"
+      },
+      "home": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "home",
+        "score": 118,
+        "winner": true,
+        "record": "62-20"
+      },
+      "away": {
+        "id": "25",
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "shortName": "Thunder",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+        "homeAway": "away",
+        "score": 91,
+        "winner": false,
+        "record": "64-18"
+      },
+      "teams": [
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "home",
+          "score": 118,
+          "winner": true,
+          "record": "62-20"
+        },
+        {
+          "id": "25",
+          "abbr": "OKC",
+          "name": "Oklahoma City Thunder",
+          "shortName": "Thunder",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+          "homeAway": "away",
+          "score": 91,
+          "winner": false,
+          "record": "64-18"
+        }
+      ],
+      "series": {
+        "key": "playoff:24-25",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "Series tied 3-3",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 3,
+            "ties": 0
+          },
+          {
+            "id": "25",
+            "abbr": "OKC",
+            "name": "Oklahoma City Thunder",
+            "wins": 3,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401873201",
+      "date": "2026-05-27T00:30Z",
+      "name": "San Antonio Spurs at Oklahoma City Thunder",
+      "shortName": "SA @ OKC",
+      "note": "West Finals - Game 5",
+      "venue": "Paycom Center",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "12:00"
+      },
+      "home": {
+        "id": "25",
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "shortName": "Thunder",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+        "homeAway": "home",
+        "score": 127,
+        "winner": true,
+        "record": "64-18"
+      },
+      "away": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "away",
+        "score": 114,
+        "winner": false,
+        "record": "62-20"
+      },
+      "teams": [
+        {
+          "id": "25",
+          "abbr": "OKC",
+          "name": "Oklahoma City Thunder",
+          "shortName": "Thunder",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+          "homeAway": "home",
+          "score": 127,
+          "winner": true,
+          "record": "64-18"
+        },
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "away",
+          "score": 114,
+          "winner": false,
+          "record": "62-20"
+        }
+      ],
+      "series": {
+        "key": "playoff:24-25",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "OKC leads series 3-2",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "25",
+            "abbr": "OKC",
+            "name": "Oklahoma City Thunder",
+            "wins": 3,
+            "ties": 0
+          },
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 2,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401873344",
+      "date": "2026-05-26T00:00Z",
+      "name": "New York Knicks at Cleveland Cavaliers",
+      "shortName": "NY @ CLE",
+      "note": "East Finals - Game 4",
+      "venue": "Rocket Arena",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "12:00"
+      },
+      "home": {
+        "id": "5",
+        "abbr": "CLE",
+        "name": "Cleveland Cavaliers",
+        "shortName": "Cavaliers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+        "homeAway": "home",
+        "score": 93,
+        "winner": false,
+        "record": "52-30"
+      },
+      "away": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "away",
+        "score": 130,
+        "winner": true,
+        "record": "53-29"
+      },
+      "teams": [
+        {
+          "id": "5",
+          "abbr": "CLE",
+          "name": "Cleveland Cavaliers",
+          "shortName": "Cavaliers",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+          "homeAway": "home",
+          "score": 93,
+          "winner": false,
+          "record": "52-30"
+        },
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "away",
+          "score": 130,
+          "winner": true,
+          "record": "53-29"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-5",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY wins series 4-0",
+        "completed": true,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "5",
+            "abbr": "CLE",
+            "name": "Cleveland Cavaliers",
+            "wins": 0,
+            "ties": 0
+          },
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 4,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401873200",
+      "date": "2026-05-25T00:00Z",
+      "name": "Oklahoma City Thunder at San Antonio Spurs",
+      "shortName": "OKC @ SA",
+      "note": "West Finals - Game 4",
+      "venue": "Frost Bank Center",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "home",
+        "score": 103,
+        "winner": true,
+        "record": "62-20"
+      },
+      "away": {
+        "id": "25",
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "shortName": "Thunder",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+        "homeAway": "away",
+        "score": 82,
+        "winner": false,
+        "record": "64-18"
+      },
+      "teams": [
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "home",
+          "score": 103,
+          "winner": true,
+          "record": "62-20"
+        },
+        {
+          "id": "25",
+          "abbr": "OKC",
+          "name": "Oklahoma City Thunder",
+          "shortName": "Thunder",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+          "homeAway": "away",
+          "score": 82,
+          "winner": false,
+          "record": "64-18"
+        }
+      ],
+      "series": {
+        "key": "playoff:24-25",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "Series tied 2-2",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 2,
+            "ties": 0
+          },
+          {
+            "id": "25",
+            "abbr": "OKC",
+            "name": "Oklahoma City Thunder",
+            "wins": 2,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401873343",
+      "date": "2026-05-24T00:00Z",
+      "name": "New York Knicks at Cleveland Cavaliers",
+      "shortName": "NY @ CLE",
+      "note": "East Finals - Game 3",
+      "venue": "Rocket Arena",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "5",
+        "abbr": "CLE",
+        "name": "Cleveland Cavaliers",
+        "shortName": "Cavaliers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+        "homeAway": "home",
+        "score": 108,
+        "winner": false,
+        "record": "52-30"
+      },
+      "away": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "away",
+        "score": 121,
+        "winner": true,
+        "record": "53-29"
+      },
+      "teams": [
+        {
+          "id": "5",
+          "abbr": "CLE",
+          "name": "Cleveland Cavaliers",
+          "shortName": "Cavaliers",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+          "homeAway": "home",
+          "score": 108,
+          "winner": false,
+          "record": "52-30"
+        },
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "away",
+          "score": 121,
+          "winner": true,
+          "record": "53-29"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-5",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 3-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "5",
+            "abbr": "CLE",
+            "name": "Cleveland Cavaliers",
+            "wins": 0,
+            "ties": 0
+          },
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 3,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401873199",
+      "date": "2026-05-23T00:30Z",
+      "name": "Oklahoma City Thunder at San Antonio Spurs",
+      "shortName": "OKC @ SA",
+      "note": "West Finals - Game 3",
+      "venue": "Frost Bank Center",
+      "neutralSite": false,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final",
+        "period": 4,
+        "displayClock": "12:00"
+      },
+      "home": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "home",
+        "score": 108,
+        "winner": false,
+        "record": "62-20"
+      },
+      "away": {
+        "id": "25",
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "shortName": "Thunder",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+        "homeAway": "away",
+        "score": 123,
+        "winner": true,
+        "record": "64-18"
+      },
+      "teams": [
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "home",
+          "score": 108,
+          "winner": false,
+          "record": "62-20"
+        },
+        {
+          "id": "25",
+          "abbr": "OKC",
+          "name": "Oklahoma City Thunder",
+          "shortName": "Thunder",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+          "homeAway": "away",
+          "score": 123,
+          "winner": true,
+          "record": "64-18"
+        }
+      ],
+      "series": {
+        "key": "playoff:24-25",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "OKC leads series 2-1",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 1,
+            "ties": 0
+          },
+          {
+            "id": "25",
+            "abbr": "OKC",
+            "name": "Oklahoma City Thunder",
+            "wins": 2,
+            "ties": 0
+          }
+        ]
+      }
+    }
+  ],
+  "live": [],
+  "upcoming": [
+    {
+      "id": "401859964",
+      "date": "2026-06-06T00:30Z",
+      "name": "New York Knicks at San Antonio Spurs",
+      "shortName": "NY @ SA",
+      "note": "NBA Finals - Game 2",
+      "venue": "Frost Bank Center",
+      "neutralSite": false,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Fri, June 5th at 8:30 PM EDT",
+        "shortDetail": "6/5 - 8:30 PM EDT",
+        "period": 0,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "home",
+        "score": 0,
+        "winner": false,
+        "record": "62-20"
+      },
+      "away": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "away",
+        "score": 0,
+        "winner": false,
+        "record": "53-29"
+      },
+      "teams": [
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "home",
+          "score": 0,
+          "winner": false,
+          "record": "62-20"
+        },
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "away",
+          "score": 0,
+          "winner": false,
+          "record": "53-29"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-24",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 1-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 0,
+            "ties": 0
+          },
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 1,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401859965",
+      "date": "2026-06-09T00:30Z",
+      "name": "San Antonio Spurs at New York Knicks",
+      "shortName": "SA @ NY",
+      "note": "NBA Finals - Game 3",
+      "venue": "Madison Square Garden",
+      "neutralSite": false,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Mon, June 8th at 8:30 PM EDT",
+        "shortDetail": "6/8 - 8:30 PM EDT",
+        "period": 0,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "home",
+        "score": 0,
+        "winner": false,
+        "record": "53-29"
+      },
+      "away": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "away",
+        "score": 0,
+        "winner": false,
+        "record": "62-20"
+      },
+      "teams": [
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "home",
+          "score": 0,
+          "winner": false,
+          "record": "53-29"
+        },
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "away",
+          "score": 0,
+          "winner": false,
+          "record": "62-20"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-24",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 1-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 1,
+            "ties": 0
+          },
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 0,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401859966",
+      "date": "2026-06-11T00:30Z",
+      "name": "San Antonio Spurs at New York Knicks",
+      "shortName": "SA @ NY",
+      "note": "NBA Finals - Game 4",
+      "venue": "Madison Square Garden",
+      "neutralSite": false,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Wed, June 10th at 8:30 PM EDT",
+        "shortDetail": "6/10 - 8:30 PM EDT",
+        "period": 0,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "home",
+        "score": 0,
+        "winner": false,
+        "record": "53-29"
+      },
+      "away": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "away",
+        "score": 0,
+        "winner": false,
+        "record": "62-20"
+      },
+      "teams": [
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "home",
+          "score": 0,
+          "winner": false,
+          "record": "53-29"
+        },
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "away",
+          "score": 0,
+          "winner": false,
+          "record": "62-20"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-24",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 1-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 1,
+            "ties": 0
+          },
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 0,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401859967",
+      "date": "2026-06-14T00:30Z",
+      "name": "New York Knicks at San Antonio Spurs",
+      "shortName": "NY @ SA",
+      "note": "NBA Finals - Game 5 If Necessary",
+      "venue": "Frost Bank Center",
+      "neutralSite": false,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Sat, June 13th at 8:30 PM EDT",
+        "shortDetail": "6/13 - 8:30 PM EDT",
+        "period": 0,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "home",
+        "score": 0,
+        "winner": false,
+        "record": "62-20"
+      },
+      "away": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "away",
+        "score": 0,
+        "winner": false,
+        "record": "53-29"
+      },
+      "teams": [
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "home",
+          "score": 0,
+          "winner": false,
+          "record": "62-20"
+        },
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "away",
+          "score": 0,
+          "winner": false,
+          "record": "53-29"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-24",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 1-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 0,
+            "ties": 0
+          },
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 1,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401859968",
+      "date": "2026-06-17T00:30Z",
+      "name": "San Antonio Spurs at New York Knicks",
+      "shortName": "SA @ NY",
+      "note": "NBA Finals - Game 6 If Necessary",
+      "venue": "Madison Square Garden",
+      "neutralSite": false,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Tue, June 16th at 8:30 PM EDT",
+        "shortDetail": "6/16 - 8:30 PM EDT",
+        "period": 0,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "home",
+        "score": 0,
+        "winner": false,
+        "record": "53-29"
+      },
+      "away": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "away",
+        "score": 0,
+        "winner": false,
+        "record": "62-20"
+      },
+      "teams": [
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "home",
+          "score": 0,
+          "winner": false,
+          "record": "53-29"
+        },
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "away",
+          "score": 0,
+          "winner": false,
+          "record": "62-20"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-24",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 1-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 1,
+            "ties": 0
+          },
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 0,
+            "ties": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "401859969",
+      "date": "2026-06-20T00:30Z",
+      "name": "New York Knicks at San Antonio Spurs",
+      "shortName": "NY @ SA",
+      "note": "NBA Finals - Game 7 If Necessary",
+      "venue": "Frost Bank Center",
+      "neutralSite": false,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Fri, June 19th at 8:30 PM EDT",
+        "shortDetail": "6/19 - 8:30 PM EDT",
+        "period": 0,
+        "displayClock": "0.0"
+      },
+      "home": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "homeAway": "home",
+        "score": 0,
+        "winner": false,
+        "record": "62-20"
+      },
+      "away": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "homeAway": "away",
+        "score": 0,
+        "winner": false,
+        "record": "53-29"
+      },
+      "teams": [
+        {
+          "id": "24",
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "shortName": "Spurs",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "homeAway": "home",
+          "score": 0,
+          "winner": false,
+          "record": "62-20"
+        },
+        {
+          "id": "18",
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "shortName": "Knicks",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "homeAway": "away",
+          "score": 0,
+          "winner": false,
+          "record": "53-29"
+        }
+      ],
+      "series": {
+        "key": "playoff:18-24",
+        "type": "playoff",
+        "title": "Playoff Series",
+        "summary": "NY leads series 1-0",
+        "completed": false,
+        "totalGames": 7,
+        "competitors": [
+          {
+            "id": "24",
+            "abbr": "SA",
+            "name": "San Antonio Spurs",
+            "wins": 0,
+            "ties": 0
+          },
+          {
+            "id": "18",
+            "abbr": "NY",
+            "name": "New York Knicks",
+            "wins": 1,
+            "ties": 0
+          }
+        ]
+      }
+    }
+  ]
+}

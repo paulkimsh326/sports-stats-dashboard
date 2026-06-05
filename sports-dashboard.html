@@ -68,6 +68,34 @@
   .power-name { font-weight:750; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .power-meta { color:var(--muted); font-size:.72rem; margin-top:.05rem; }
   .power-score { color:var(--accent-2); font-weight:850; font-size:.85rem; }
+  .playoffs-panel { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:1rem; margin:1rem 0 1.5rem; }
+  .panel-head { display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; margin-bottom:.9rem; }
+  .panel-head h2 { margin:0; font-size:.82rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent); }
+  .panel-head .meta { color:var(--muted); font-size:.74rem; text-align:right; line-height:1.35; }
+  .playoff-grid { display:grid; grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr); gap:1rem; }
+  .series-list, .games-list { display:grid; gap:.55rem; }
+  .series-card, .game-card { background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:.75rem; }
+  .series-title { display:flex; justify-content:space-between; gap:.75rem; align-items:center; margin-bottom:.45rem; }
+  .series-title strong { font-size:.94rem; }
+  .series-summary { color:var(--accent-2); font-weight:800; font-size:.86rem; }
+  .series-teams { display:grid; gap:.3rem; }
+  .series-team { display:flex; justify-content:space-between; color:var(--muted); font-size:.84rem; }
+  .games-columns { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; }
+  .games-column h3 { margin:.1rem 0 .5rem; color:var(--muted); font-size:.72rem; text-transform:uppercase; letter-spacing:1px; }
+  .game-card { display:grid; gap:.4rem; }
+  .game-top { display:flex; justify-content:space-between; gap:.75rem; align-items:center; }
+  .game-note { color:var(--accent-2); font-size:.75rem; font-weight:800; }
+  .game-status { border-radius:999px; padding:.15rem .45rem; font-size:.66rem; font-weight:850;
+    text-transform:uppercase; letter-spacing:.5px; border:1px solid var(--line); color:var(--muted); }
+  .game-status.live { color:var(--good); border-color:rgba(46,204,113,.4); background:rgba(46,204,113,.08); }
+  .game-status.final { color:var(--text); border-color:#3a4558; }
+  .game-row { display:flex; justify-content:space-between; gap:.75rem; align-items:center; font-size:.9rem; }
+  .game-row .team { display:flex; align-items:center; gap:.42rem; min-width:0; }
+  .game-row img { width:20px; height:20px; object-fit:contain; flex:none; }
+  .game-row .winner { color:var(--good); font-weight:850; }
+  .game-row .score { font-weight:850; }
+  .game-detail { color:var(--muted); font-size:.74rem; line-height:1.3; }
   .compare-panel { background:var(--panel); border:1px solid var(--line); border-radius:12px;
     padding:1rem; margin:1rem 0 1.5rem; }
   .compare-head { display:flex; flex-wrap:wrap; gap:.75rem; align-items:flex-end; margin-bottom:.9rem; }
@@ -198,7 +226,7 @@
   .back-btn:hover { border-color:var(--accent); }
   .hidden { display:none; }
   @media (max-width:900px) {
-    .insights, .comparison-grid { grid-template-columns:1fr; }
+    .insights, .comparison-grid, .playoff-grid, .games-columns { grid-template-columns:1fr; }
     .compare-labels { display:none; }
   }
 </style>
@@ -233,6 +261,15 @@ const DataService = {
     const snap = await res.json();
     if (!snap?.meta || snap.meta.league !== league) throw new Error("invalid snapshot shape");
     this.cache[league] = snap;
+    return snap;
+  },
+  async loadNbaGames() {
+    if (this.cache.nbaGames) return this.cache.nbaGames;
+    const res = await fetch("./data/nba-games.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(`games snapshot not found (HTTP ${res.status})`);
+    const snap = await res.json();
+    if (snap?.meta?.league !== "nba" || !Array.isArray(snap.games)) throw new Error("invalid games snapshot shape");
+    this.cache.nbaGames = snap;
     return snap;
   },
 };
@@ -346,12 +383,18 @@ const state = {
   sort:{ key:"pct", dir:-1 },
   compare:{ a:null, b:null },
   snap:{ nfl:null, nba:null }, error:{ nfl:null, nba:null },
+  games:null, gamesError:null,
 };
 
 async function ensureLoaded(league){
   if (state.snap[league] || state.error[league]) return;
   try { state.snap[league] = await DataService.load(league); }
   catch (e) { state.error[league] = e.message; }
+}
+async function ensureNbaGamesLoaded(){
+  if (state.games || state.gamesError) return;
+  try { state.games = await DataService.loadNbaGames(); }
+  catch (e) { state.gamesError = e.message; }
 }
 
 /* ============================================================================
@@ -361,6 +404,7 @@ const main = document.getElementById("main");
 
 async function route(){
   await ensureLoaded(state.league);
+  if (state.league === "nba") await ensureNbaGamesLoaded();
   const err = state.error[state.league];
   const snap = state.snap[state.league];
   updateMetaTag(snap, err);
@@ -418,6 +462,7 @@ function renderLeague(snap){
       <button class="reset-link" id="resetPersonal">Reset my ${state.league==="nfl"?"rankings":"tiers"}</button>
     </div>
     ${state.league === "nba" ? renderNbaInsights(snap) : ""}
+    ${state.league === "nba" ? renderPlayoffsSection() : ""}
     ${state.league === "nba" ? renderTeamComparison(snap) : ""}
     <div class="section-title">Teams</div>
     <div class="cards" id="cards"></div>
@@ -518,6 +563,78 @@ function renderNbaInsights(snap){
       </div>
     </section>
   </div>`;
+}
+
+function renderPlayoffsSection(){
+  if (state.gamesError) {
+    return `<section class="playoffs-panel">
+      <div class="panel-head"><h2>Playoffs / Finals</h2></div>
+      <div class="empty">No games snapshot yet. Run <code>node ingest/build.js nba-games</code>.</div>
+    </section>`;
+  }
+  const snap = state.games;
+  if (!snap) {
+    return `<section class="playoffs-panel"><div class="panel-head"><h2>Playoffs / Finals</h2></div><div class="empty">Loading games…</div></section>`;
+  }
+  const currentSeries = snap.series.slice(0, 4);
+  const live = snap.live ?? [];
+  const recent = snap.recent ?? [];
+  const upcoming = snap.upcoming ?? [];
+  const seriesCards = currentSeries.length ? currentSeries.map(series => `<div class="series-card">
+    <div class="series-title"><strong>${seriesLabel(series)}</strong><span>${series.totalGames ? `Best of ${series.totalGames}` : ""}</span></div>
+    <div class="series-summary">${escapeHtml(series.summary || "Series in progress")}</div>
+    <div class="series-teams">${series.competitors.map(c => `<div class="series-team"><span>${escapeHtml(c.name || c.abbr)}</span><strong>${c.wins}</strong></div>`).join("")}</div>
+  </div>`).join("") : `<div class="empty">No active playoff series in this window.</div>`;
+
+  return `<section class="playoffs-panel">
+    <div class="panel-head">
+      <h2>Playoffs / Finals</h2>
+      <div class="meta">Source: ${escapeHtml(snap.meta.source)}<br>Updated ${formatDateTime(snap.meta.generatedAt)}</div>
+    </div>
+    <div class="playoff-grid">
+      <div>
+        <div class="section-title" style="margin-top:0">Current Series</div>
+        <div class="series-list">${seriesCards}</div>
+      </div>
+      <div class="games-columns">
+        ${gameColumn("Live", live, "No live games.")}
+        ${gameColumn("Recent Results", recent.slice(0, 4), "No recent finals.")}
+        ${gameColumn("Upcoming", upcoming.slice(0, 5), "No upcoming games.")}
+      </div>
+    </div>
+  </section>`;
+}
+
+function gameColumn(title, games, emptyText){
+  return `<div class="games-column"><h3>${title}</h3><div class="games-list">${
+    games.length ? games.map(gameCard).join("") : `<div class="empty">${emptyText}</div>`
+  }</div></div>`;
+}
+
+function gameCard(game){
+  const statusClass = game.status.state === "in" ? "live" : game.status.state === "post" ? "final" : "";
+  return `<div class="game-card">
+    <div class="game-top">
+      <div class="game-note">${escapeHtml(game.note || game.shortName || game.name)}</div>
+      <span class="game-status ${statusClass}">${escapeHtml(game.status.description || game.status.state)}</span>
+    </div>
+    ${teamGameRow(game.away, game.status.state)}
+    ${teamGameRow(game.home, game.status.state)}
+    <div class="game-detail">${formatDateTime(game.date)}${game.venue ? ` · ${escapeHtml(game.venue)}` : ""}${game.series?.summary ? `<br>${escapeHtml(game.series.summary)}` : ""}</div>
+  </div>`;
+}
+
+function teamGameRow(team, stateName){
+  const showScore = stateName !== "pre";
+  return `<div class="game-row">
+    <div class="team">${team.logo ? `<img src="${team.logo}" alt="">` : ""}<span class="${team.winner ? "winner" : ""}">${escapeHtml(team.abbr || team.shortName || team.name)}</span></div>
+    <span class="score">${showScore && team.score != null ? team.score : "—"}</span>
+  </div>`;
+}
+
+function seriesLabel(series){
+  const names = series.competitors.map(c => c.abbr || c.name).filter(Boolean);
+  return names.length >= 2 ? `${names[0]} vs ${names[1]}` : (series.title || "Playoff Series");
 }
 
 function nbaLeaders(snap){
@@ -815,6 +932,12 @@ function renderPlayerTable(def, players){
 }
 
 /* ----------------------------- helpers ------------------------------------ */
+function formatDateTime(value){
+  if (!value) return "—";
+  return new Date(value).toLocaleString("en-US", {
+    month:"short", day:"numeric", hour:"numeric", minute:"2-digit"
+  });
+}
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
 /* ----------------------------- tabs + init -------------------------------- */

@@ -17,7 +17,7 @@ that pulls from free, authoritative sources.
                 ▼
 ┌──────────────────────────────────────────────────────────────────────────┐
 │  data/   normalized JSON snapshots (the contract)                          │
-│    nfl.json   nba.json   meta.json                                         │
+│    nfl.json   nba.json   nba-games.json   meta.json                        │
 └───────────────┬────────────────────────────────────────────────────────────┘
                 │  fetch('./data/nfl.json')   (static, no backend at runtime)
                 ▼
@@ -63,7 +63,10 @@ single static file with zero runtime dependencies.
    `leaguedashplayerstats` → player stats. Requires headers (Referer/User-Agent/
    x-nba-stats-*) → must run server-side (our ingestion).
 2. **ESPN hidden API** — team identity (logos, colors, abbr) + standings, same as NFL.
-3. **balldontlie** — OPTIONAL fallback. Free tier is teams/players/games only;
+3. **ESPN scoreboard** — PRIMARY for NBA games, including schedule, live/final
+   scores, playoff/finals notes, and series summaries when available. The local
+   command `node ingest/build.js nba-games` writes `data/nba-games.json`.
+4. **balldontlie** — OPTIONAL fallback. Free tier is teams/players/games only;
    advanced stats, season averages, and standings are **paid** ($9.99–$39.99/mo),
    so it is NOT used for the advanced requirements. Listed only as an alternate
    identity/roster source if `stats.nba.com` changes.
@@ -106,13 +109,17 @@ ingest/
   sources/
     espn.js           # team identity + standings (NFL & NBA)
     nbaStats.js       # stats.nba.com advanced + base + players
+    nbaGames.js       # ESPN scoreboard → schedule, live/final scores, series
     nflverse.js       # PBP + player stats CSV loader
   normalize.js        # source rows → Team[]/Player[]; computes EPA, success rate, ranks
   build.js            # orchestrates: fetch → normalize → validate → write data/*.json
 ```
 
 Run: `cd ingest && npm install && npm run build` (writes `../data/nfl.json`,
-`../data/nba.json`, `../data/meta.json`). Schedule with cron for nightly refresh.
+`../data/nba.json`, `../data/meta.json`). For playoff/finals score updates, run
+`node ingest/build.js nba-games` from the project root; it writes
+`data/nba-games.json` without requiring manual score edits. Schedule that command
+with cron, launchd, GitHub Actions, or a small server job during game windows.
 
 ### Field-mapping verification
 Live API field names (nflverse release filenames, stats.nba.com column order) drift.

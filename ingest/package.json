@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node build.js",
     "build:nfl": "node build.js nfl",
-    "build:nba": "node build.js nba"
+    "build:nba": "node build.js nba",
+    "build:nba-games": "node build.js nba-games"
   }
 }
