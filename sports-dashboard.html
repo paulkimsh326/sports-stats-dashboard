@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sports Stats Dashboard</title>
+<style>
+  :root {
+    --bg:#0b0e14; --panel:#141923; --panel-2:#1c2331; --line:#283142;
+    --text:#e8edf4; --muted:#8b97a8; --accent:#ff5c35; --accent-2:#f5c518;
+    --good:#2ecc71; --bad:#e74c3c;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif; }
+
+  header { background:linear-gradient(120deg,#11151d,#1a2030);
+    border-bottom:1px solid var(--line); padding:1.5rem 1.5rem 0; }
+  .brand { display:flex; align-items:center; gap:.75rem; }
+  .brand .dot { width:12px; height:30px; background:var(--accent); border-radius:3px; }
+  .brand h1 { margin:0; font-size:1.6rem; font-weight:800; letter-spacing:-.5px; }
+  .brand .tag { margin-left:auto; color:var(--muted); font-size:.78rem;
+    text-transform:uppercase; letter-spacing:1px; text-align:right; }
+  .tabs { display:flex; gap:.25rem; margin-top:1.25rem; }
+  .tab { background:none; border:none; color:var(--muted); font-size:1rem; font-weight:700;
+    padding:.75rem 1.5rem; cursor:pointer; border-bottom:3px solid transparent;
+    text-transform:uppercase; letter-spacing:1px; }
+  .tab:hover { color:var(--text); }
+  .tab.active { color:var(--text); border-bottom-color:var(--accent); }
+
+  main { max-width:1280px; margin:0 auto; padding:1.5rem; }
+  .section-title { font-size:.8rem; text-transform:uppercase; letter-spacing:2px;
+    color:var(--muted); margin:1.5rem 0 .75rem; font-weight:700; }
+
+  .controls { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center;
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:.85rem; margin-bottom:.5rem; }
+  .controls input, .controls select { background:var(--panel-2); border:1px solid var(--line);
+    color:var(--text); border-radius:8px; padding:.55rem .7rem; font-size:.9rem; }
+  .controls input[type=search] { flex:1; min-width:200px; }
+  .seg { display:flex; background:var(--panel-2); border-radius:8px; padding:3px; }
+  .seg button { background:none; border:none; color:var(--muted); padding:.45rem .9rem;
+    border-radius:6px; cursor:pointer; font-weight:600; font-size:.85rem; }
+  .seg button.active { background:var(--accent); color:#fff; }
+  .spacer { flex:1; }
+  .count { color:var(--muted); font-size:.85rem; }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:.85rem; margin-bottom:1.5rem; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:.9rem 1rem; position:relative; overflow:hidden; cursor:pointer; transition:transform .08s; }
+  .card:hover { transform:translateY(-2px); border-color:var(--team,var(--accent)); }
+  .card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:5px;
+    background:var(--team,var(--accent)); }
+  .card .logo { width:44px; height:44px; object-fit:contain; margin-bottom:.4rem; }
+  .card .abbr { display:inline-flex; align-items:center; justify-content:center;
+    width:40px; height:40px; border-radius:9px; font-weight:800; font-size:.95rem;
+    background:var(--team,var(--accent)); color:#fff; margin-bottom:.5rem; }
+  .card h3 { margin:0; font-size:1rem; }
+  .card .meta { color:var(--muted); font-size:.78rem; margin:.15rem 0 .6rem; }
+  .card .row { display:flex; justify-content:space-between; font-size:.85rem; padding:.15rem 0; }
+  .card .row span:first-child { color:var(--muted); }
+  .card .rec { font-weight:800; font-size:1.25rem; }
+  .pill { display:inline-block; font-size:.7rem; font-weight:700; padding:2px 8px;
+    border-radius:20px; background:var(--panel-2); color:var(--accent-2);
+    border:1px solid var(--line); margin-top:.5rem; }
+
+  .table-wrap { background:var(--panel); border:1px solid var(--line);
+    border-radius:12px; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; min-width:700px; }
+  th, td { padding:.7rem .85rem; text-align:right; font-size:.88rem; white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; position:sticky; left:0; background:var(--panel); }
+  thead th { background:#0f131b; color:var(--muted); text-transform:uppercase; font-size:.7rem;
+    letter-spacing:1px; cursor:pointer; user-select:none; border-bottom:1px solid var(--line); }
+  thead th:hover { color:var(--text); }
+  thead th .arrow { color:var(--accent); margin-left:3px; }
+  tbody tr { border-bottom:1px solid var(--line); }
+  tbody tr:last-child { border-bottom:none; }
+  tbody tr.clickable { cursor:pointer; }
+  tbody tr:hover { background:var(--panel-2); }
+  tbody tr:hover td:first-child { background:var(--panel-2); }
+  .team-cell { display:flex; align-items:center; gap:.6rem; }
+  .team-cell img { width:24px; height:24px; object-fit:contain; }
+  .team-cell .chip { width:26px; height:26px; border-radius:6px; flex:none; display:flex;
+    align-items:center; justify-content:center; font-size:.65rem; font-weight:800; color:#fff;
+    background:var(--team,var(--accent)); }
+  .pos { color:var(--good); } .neg { color:var(--bad); }
+  .rank-badge { font-size:.72rem; color:var(--muted); }
+
+  .rank-input { width:56px; background:var(--panel-2); border:1px solid var(--line);
+    color:var(--accent-2); font-weight:800; text-align:center; border-radius:6px; padding:.35rem; font-size:.9rem; }
+  .tier-select { background:var(--panel-2); border:1px solid var(--line); color:var(--text);
+    border-radius:6px; padding:.35rem; font-weight:800; font-size:.85rem; }
+  th.personal, td.personal { background:rgba(245,197,24,.06); }
+  thead th.personal { color:var(--accent-2); }
+
+  .reset-link { background:none; border:none; color:var(--muted); cursor:pointer;
+    font-size:.8rem; text-decoration:underline; }
+  .empty { padding:2rem; text-align:center; color:var(--muted); }
+
+  /* States */
+  .state { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:3rem 2rem; text-align:center; }
+  .state h2 { margin:.5rem 0; }
+  .state p { color:var(--muted); max-width:560px; margin:.4rem auto; }
+  .state code { background:var(--panel-2); padding:.15rem .45rem; border-radius:5px; color:var(--accent-2); }
+  .spinner { width:34px; height:34px; border:3px solid var(--line); border-top-color:var(--accent);
+    border-radius:50%; margin:0 auto 1rem; animation:spin 1s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  /* Team page */
+  .team-hero { display:flex; align-items:center; gap:1rem; background:var(--panel);
+    border:1px solid var(--line); border-left:6px solid var(--team,var(--accent));
+    border-radius:12px; padding:1.25rem 1.5rem; margin-bottom:1.25rem; }
+  .team-hero img { width:64px; height:64px; object-fit:contain; }
+  .team-hero h2 { margin:0; font-size:1.5rem; }
+  .team-hero .sub { color:var(--muted); font-size:.85rem; }
+  .team-hero .rec { margin-left:auto; text-align:right; }
+  .team-hero .rec .big { font-size:1.8rem; font-weight:800; }
+  .stat-blocks { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1rem; margin-bottom:1.5rem; }
+  .block { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:1rem 1.25rem; }
+  .block h3 { margin:0 0 .6rem; font-size:.8rem; text-transform:uppercase; letter-spacing:1px; color:var(--accent); }
+  .block .line { display:flex; justify-content:space-between; padding:.3rem 0; border-bottom:1px solid var(--line); font-size:.9rem; }
+  .block .line:last-child { border-bottom:none; }
+  .block .line span:first-child { color:var(--muted); }
+  .back-btn { background:none; border:1px solid var(--line); color:var(--text); border-radius:8px;
+    padding:.5rem 1rem; cursor:pointer; font-weight:600; margin-bottom:1rem; }
+  .back-btn:hover { border-color:var(--accent); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="dot"></div>
+    <h1>Sports Stats Dashboard</h1>
+    <span class="tag" id="metaTag">Real data · loading…</span>
+  </div>
+  <div class="tabs">
+    <button class="tab" data-league="nfl">NFL</button>
+    <button class="tab active" data-league="nba">NBA</button>
+  </div>
+</header>
+
+<main id="main"><div class="state"><div class="spinner"></div><p>Loading…</p></div></main>
+
+<script type="module">
+import { STAT_FIELDS } from "./schema/models.js";
+
+/* ============================================================================
+   DATA SERVICE — loads normalized snapshots from data/. NO data baked in.
+   ========================================================================== */
+const DataService = {
+  cache: {},
+  async load(league) {
+    if (this.cache[league]) return this.cache[league];
+    const res = await fetch(`./data/${league}.json`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`snapshot not found (HTTP ${res.status})`);
+    const snap = await res.json();
+    if (!snap?.meta || snap.meta.league !== league) throw new Error("invalid snapshot shape");
+    this.cache[league] = snap;
+    return snap;
+  },
+};
+
+/* ============================================================================
+   COLUMN CONFIG — keys reference the normalized contract (schema/models.js).
+   get() reads the value; fmt() formats; rank columns drive sort direction.
+   ========================================================================== */
+const f1 = (v) => v == null ? "—" : (+v).toFixed(1);
+const f2 = (v) => v == null ? "—" : (+v).toFixed(2);
+const f3 = (v) => v == null ? "—" : (+v).toFixed(3).replace(/^0/, "");
+const pct = (v) => v == null ? "—" : (v * 100).toFixed(1) + "%";
+const signed1 = (v) => v == null ? "—" : (v >= 0 ? "+" : "") + (+v).toFixed(1);
+const signed2 = (v) => v == null ? "—" : (v >= 0 ? "+" : "") + (+v).toFixed(2);
+
+const COLUMNS = {
+  nfl: {
+    basic: [
+      { key:"w", label:"W", get:t=>t.record.w },
+      { key:"l", label:"L", get:t=>t.record.l },
+      { key:"pct", label:"PCT", get:t=>t.record.pct, fmt:f3 },
+      { key:"pf", label:"PF/G", get:t=>t.offense.pointsPerGame, fmt:f1 },
+      { key:"pa", label:"PA/G", get:t=>t.defense.pointsAllowedPerGame, fmt:f1 },
+      { key:"diff", label:"DIFF", get:t=>t.advanced.pointDiff, fmt:signed1, sign:true },
+      { key:"strk", label:"STRK", get:t=>t.record.streak, text:true },
+    ],
+    advanced: [
+      { key:"oepa", label:"Off EPA", get:t=>t.offense.epaPerPlay, fmt:signed2, sign:true },
+      { key:"osr", label:"Off SR", get:t=>t.offense.successRate, fmt:pct },
+      { key:"depa", label:"Def EPA", get:t=>t.defense.epaPerPlay, fmt:signed2, signInv:true },
+      { key:"dsr", label:"Def SR", get:t=>t.defense.successRate, fmt:pct, lowerBetter:true },
+      { key:"nepa", label:"Net EPA", get:t=>t.advanced.netEpaPerPlay, fmt:signed2, sign:true },
+      { key:"ork", label:"Off Rk", get:t=>t.offense.rank, lowerBetter:true },
+      { key:"drk", label:"Def Rk", get:t=>t.defense.rank, lowerBetter:true },
+    ],
+    personal: { label:"My Rank", type:"rank" },
+    filterLabel: "Conference", filterBy: t => t.conference,
+    cardLines: t => [
+      ["PF / PA", `${f1(t.offense.pointsPerGame)} / ${f1(t.defense.pointsAllowedPerGame)}`],
+      ["Net EPA", signed2(t.advanced.netEpaPerPlay)],
+      ["Off / Def Rk", `#${t.offense.rank} / #${t.defense.rank}`],
+    ],
+    player: [
+      { key:"position", label:"POS", get:p=>p.position, text:true },
+      { key:"games", label:"G", get:p=>p.stats.games },
+      { key:"passYds", label:"PASS YDS", get:p=>p.stats.passYds },
+      { key:"passTd", label:"PASS TD", get:p=>p.stats.passTd },
+      { key:"int", label:"INT", get:p=>p.stats.int },
+      { key:"rushYds", label:"RUSH YDS", get:p=>p.stats.rushYds },
+      { key:"rushTd", label:"RUSH TD", get:p=>p.stats.rushTd },
+      { key:"rec", label:"REC", get:p=>p.stats.rec },
+      { key:"recYds", label:"REC YDS", get:p=>p.stats.recYds },
+      { key:"epa", label:"EPA", get:p=>p.stats.epa, fmt:f1, sign:true },
+    ],
+  },
+  nba: {
+    basic: [
+      { key:"w", label:"W", get:t=>t.record.w },
+      { key:"l", label:"L", get:t=>t.record.l },
+      { key:"pct", label:"PCT", get:t=>t.record.pct, fmt:f3 },
+      { key:"ppg", label:"PPG", get:t=>t.offense.pointsPerGame, fmt:f1 },
+      { key:"oppg", label:"OPP", get:t=>t.defense.pointsAllowedPerGame, fmt:f1 },
+      { key:"strk", label:"STRK", get:t=>t.record.streak, text:true },
+    ],
+    advanced: [
+      { key:"ortg", label:"ORtg", get:t=>t.offense.offRating, fmt:f1 },
+      { key:"drtg", label:"DRtg", get:t=>t.defense.defRating, fmt:f1, lowerBetter:true },
+      { key:"net", label:"Net Rtg", get:t=>t.advanced.netRating, fmt:signed1, sign:true },
+      { key:"pace", label:"Pace", get:t=>t.advanced.pace, fmt:f1 },
+      { key:"ts", label:"TS%", get:t=>t.advanced.tsPct, fmt:pct },
+      { key:"ork", label:"Off Rk", get:t=>t.offense.rank, lowerBetter:true },
+      { key:"drk", label:"Def Rk", get:t=>t.defense.rank, lowerBetter:true },
+    ],
+    personal: { label:"My Tier", type:"tier" },
+    filterLabel: "Conference", filterBy: t => t.conference,
+    cardLines: t => [
+      ["PPG / OPP", `${f1(t.offense.pointsPerGame)} / ${f1(t.defense.pointsAllowedPerGame)}`],
+      ["Net Rtg", signed1(t.advanced.netRating)],
+      ["Off / Def Rk", `#${t.offense.rank} / #${t.defense.rank}`],
+    ],
+    player: [
+      { key:"position", label:"POS", get:p=>p.position, text:true },
+      { key:"games", label:"G", get:p=>p.stats.games },
+      { key:"ppg", label:"PPG", get:p=>p.stats.ppg, fmt:f1 },
+      { key:"rpg", label:"RPG", get:p=>p.stats.rpg, fmt:f1 },
+      { key:"apg", label:"APG", get:p=>p.stats.apg, fmt:f1 },
+      { key:"spg", label:"SPG", get:p=>p.stats.spg, fmt:f1 },
+      { key:"bpg", label:"BPG", get:p=>p.stats.bpg, fmt:f1 },
+      { key:"ts", label:"TS%", get:p=>p.stats.tsPct, fmt:pct },
+      { key:"min", label:"MIN", get:p=>p.stats.minutes, fmt:f1 },
+    ],
+  },
+};
+const TIERS = ["S","A","B","C","D",""];
+
+/* ============================================================================
+   PERSISTENCE (personal column, keyed by stable team.id)
+   ========================================================================== */
+const PKEY = "sports_dashboard_personal";
+let personal = JSON.parse(localStorage.getItem(PKEY) || "{}");
+const savePersonal = () => localStorage.setItem(PKEY, JSON.stringify(personal));
+const getPersonal = (lg,id) => (personal[lg]||{})[id] ?? "";
+function setPersonal(lg,id,val){ personal[lg]=personal[lg]||{}; if(val==="") delete personal[lg][id]; else personal[lg][id]=val; savePersonal(); }
+
+/* ============================================================================
+   STATE + ROUTING
+   ========================================================================== */
+const state = {
+  league:"nba", view:"league", teamId:null,
+  table:"basic", search:"", filter:"all",
+  sort:{ key:"pct", dir:-1 },
+  snap:{ nfl:null, nba:null }, error:{ nfl:null, nba:null },
+};
+
+async function ensureLoaded(league){
+  if (state.snap[league] || state.error[league]) return;
+  try { state.snap[league] = await DataService.load(league); }
+  catch (e) { state.error[league] = e.message; }
+}
+
+/* ============================================================================
+   RENDER ROOT
+   ========================================================================== */
+const main = document.getElementById("main");
+
+async function route(){
+  await ensureLoaded(state.league);
+  const err = state.error[state.league];
+  const snap = state.snap[state.league];
+  updateMetaTag(snap, err);
+
+  if (err) return renderError(err);
+  if (!snap || !snap.teams.length) return renderEmpty();
+  if (state.view === "team") return renderTeamPage(snap);
+  return renderLeague(snap);
+}
+
+function updateMetaTag(snap, err){
+  const tag = document.getElementById("metaTag");
+  if (err) { tag.textContent = "Real data · no snapshot"; return; }
+  if (!snap) { tag.textContent = "loading…"; return; }
+  const when = new Date(snap.meta.generatedAt);
+  tag.innerHTML = `${snap.meta.sources.join(" · ")}<br>${snap.meta.season} · updated ${when.toLocaleDateString()}`;
+}
+
+/* ----------------------------- States ------------------------------------- */
+function renderError(msg){
+  const file = location.protocol === "file:";
+  main.innerHTML = `<div class="state">
+    <h2>No data snapshot yet</h2>
+    <p>Couldn't load <code>data/${state.league}.json</code> (${escapeHtml(msg)}).</p>
+    <p>Generate real snapshots by running the ingestion layer:</p>
+    <p><code>cd ingest &amp;&amp; npm install &amp;&amp; npm run build</code></p>
+    ${file ? `<p><strong>Heads up:</strong> you opened this file directly (<code>file://</code>),
+      which blocks loading local JSON. Serve the folder instead, e.g.
+      <code>python3 -m http.server</code> then open
+      <code>http://localhost:8000/sports-dashboard.html</code>.</p>` : ``}
+  </div>`;
+}
+function renderEmpty(){
+  main.innerHTML = `<div class="state"><h2>No teams in snapshot</h2>
+    <p>The snapshot loaded but contains no teams. Re-run <code>npm run build</code>.</p></div>`;
+}
+
+/* ----------------------------- League view -------------------------------- */
+function renderLeague(snap){
+  const def = COLUMNS[state.league];
+  const groups = [...new Set(snap.teams.map(def.filterBy))].filter(Boolean).sort();
+  main.innerHTML = `
+    <div class="controls">
+      <input type="search" id="search" placeholder="Search teams…" value="${escapeHtml(state.search)}">
+      <select id="filter">
+        <option value="all">All ${def.filterLabel}s</option>
+        ${groups.map(g=>`<option value="${g}" ${state.filter===g?"selected":""}>${g}</option>`).join("")}
+      </select>
+      <div class="seg" id="tableToggle">
+        <button data-table="basic" class="${state.table==='basic'?'active':''}">Basic Stats</button>
+        <button data-table="advanced" class="${state.table==='advanced'?'active':''}">Advanced Stats</button>
+      </div>
+      <div class="spacer"></div>
+      <span class="count" id="count"></span>
+      <button class="reset-link" id="resetPersonal">Reset my ${state.league==="nfl"?"rankings":"tiers"}</button>
+    </div>
+    <div class="section-title">Teams</div>
+    <div class="cards" id="cards"></div>
+    <div class="section-title" id="tableTitle">${state.table==="basic"?"Basic":"Advanced"} Stats</div>
+    <div class="table-wrap"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>`;
+
+  wireLeagueEvents();
+  renderCards();
+  renderTable();
+}
+
+function visibleTeams(){
+  const snap = state.snap[state.league];
+  const def = COLUMNS[state.league];
+  let list = snap.teams.slice();
+  const q = state.search.trim().toLowerCase();
+  if (q) list = list.filter(t => t.name.toLowerCase().includes(q) || t.abbr.toLowerCase().includes(q));
+  if (state.filter !== "all") list = list.filter(t => def.filterBy(t) === state.filter);
+
+  const col = colByKey(state.sort.key);
+  list.sort((a,b)=>{
+    let va, vb;
+    if (state.sort.key === "__personal"){ va=getPersonal(state.league,a.id); vb=getPersonal(state.league,b.id); }
+    else if (state.sort.key === "name"){ va=a.name; vb=b.name; }
+    else { va = col?.get(a); vb = col?.get(b); }
+    const ea = va==null||va===""; const eb = vb==null||vb==="";
+    if (ea&&eb) return 0; if (ea) return 1; if (eb) return -1;
+    if (typeof va==="string" && isNaN(parseFloat(va))) return va.localeCompare(vb)*state.sort.dir;
+    return (parseFloat(va)-parseFloat(vb))*state.sort.dir;
+  });
+  return list;
+}
+function colByKey(key){
+  const def = COLUMNS[state.league];
+  return [...def.basic, ...def.advanced].find(c=>c.key===key);
+}
+
+function renderCards(){
+  const def = COLUMNS[state.league];
+  const list = visibleTeams();
+  const snap = state.snap[state.league];
+  document.getElementById("count").textContent = `${list.length} of ${snap.teams.length} teams`;
+  const cards = document.getElementById("cards");
+  if (!list.length){ cards.innerHTML = `<div class="empty">No teams match.</div>`; return; }
+  cards.innerHTML = list.map(t=>{
+    const pv = getPersonal(state.league,t.id);
+    const badge = pv!=="" ? `<span class="pill">${state.league==="nfl"?"My Rank #":"Tier "}${pv}</span>` : "";
+    const logo = t.logo ? `<img class="logo" src="${t.logo}" alt="">` : `<div class="abbr">${t.abbr}</div>`;
+    const lines = def.cardLines(t).map(([k,v])=>`<div class="row"><span>${k}</span><span>${v}</span></div>`).join("");
+    return `<div class="card" style="--team:${t.color}" data-team="${t.id}">
+      ${logo}<h3>${t.name}</h3>
+      <div class="meta">${t.conference}${t.division?" · "+t.division:""}</div>
+      <div class="rec">${t.record.w}-${t.record.l}${t.record.t?("-"+t.record.t):""}</div>
+      ${lines}${badge}</div>`;
+  }).join("");
+}
+
+function renderTable(){
+  const def = COLUMNS[state.league];
+  const cols = [{key:"name",label:"Team",name:true}, ...def[state.table], {key:"__personal",label:def.personal.label,personal:true}];
+  document.getElementById("head").innerHTML = cols.map(c=>{
+    const active = state.sort.key===c.key;
+    const arrow = active ? `<span class="arrow">${state.sort.dir<0?"▼":"▲"}</span>` : "";
+    return `<th class="${c.personal?'personal':''}" data-key="${c.key}">${c.label}${arrow}</th>`;
+  }).join("");
+
+  const list = visibleTeams();
+  const body = document.getElementById("body");
+  if (!list.length){ body.innerHTML = `<tr><td class="empty" colspan="${cols.length}">No teams match.</td></tr>`; return; }
+  body.innerHTML = list.map(t=>"<tr class='clickable' data-team='"+t.id+"'>"+cols.map(c=>{
+    if (c.name){
+      const logo = t.logo ? `<img src="${t.logo}" alt="">` : `<span class="chip" style="--team:${t.color}">${t.abbr}</span>`;
+      return `<td><div class="team-cell">${logo}${t.name}</div></td>`;
+    }
+    if (c.personal){
+      const v = getPersonal(state.league,t.id);
+      if (def.personal.type==="rank")
+        return `<td class="personal"><input class="rank-input" type="number" min="1" value="${v}" data-id="${t.id}" placeholder="–"></td>`;
+      const opts = TIERS.map(x=>`<option value="${x}" ${x===v?"selected":""}>${x||"–"}</option>`).join("");
+      return `<td class="personal"><select class="tier-select" data-id="${t.id}">${opts}</select></td>`;
+    }
+    const raw = c.get(t);
+    const disp = c.text ? (raw ?? "—") : (c.fmt ? c.fmt(raw) : (raw ?? "—"));
+    let cls=""; if (c.sign && typeof raw==="number") cls = raw>=0?"pos":"neg";
+    if (c.signInv && typeof raw==="number") cls = raw<=0?"pos":"neg";
+    return `<td class="${cls}">${disp}</td>`;
+  }).join("")+"</tr>").join("");
+}
+
+function wireLeagueEvents(){
+  document.getElementById("search").addEventListener("input", e=>{ state.search=e.target.value; renderCards(); renderTable(); });
+  document.getElementById("filter").addEventListener("change", e=>{ state.filter=e.target.value; renderCards(); renderTable(); });
+  document.getElementById("tableToggle").addEventListener("click", e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    state.table=b.dataset.table;
+    if (!["name","__personal"].includes(state.sort.key) && !colByKey(state.sort.key)) state.sort={key:"pct",dir:-1};
+    renderLeague(state.snap[state.league]);
+  });
+  document.getElementById("head").addEventListener("click", e=>{
+    const th=e.target.closest("th"); if(!th) return;
+    const key=th.dataset.key;
+    if (state.sort.key===key) state.sort.dir*=-1; else state.sort={key,dir:key==="name"?1:-1};
+    renderTable();
+  });
+  document.getElementById("body").addEventListener("input", e=>{
+    const el=e.target;
+    if (el.classList.contains("rank-input")||el.classList.contains("tier-select")){
+      setPersonal(state.league, el.dataset.id, el.value); renderCards();
+    }
+  });
+  document.getElementById("body").addEventListener("click", e=>{
+    if (e.target.closest("input,select")) return;
+    const tr=e.target.closest("tr[data-team]"); if(tr) openTeam(tr.dataset.team);
+  });
+  document.getElementById("cards").addEventListener("click", e=>{
+    const card=e.target.closest("[data-team]"); if(card) openTeam(card.dataset.team);
+  });
+  document.getElementById("resetPersonal").addEventListener("click", ()=>{
+    if (confirm(`Reset all your ${state.league==="nfl"?"rankings":"tiers"} for ${state.league.toUpperCase()}?`)){
+      delete personal[state.league]; savePersonal(); renderLeague(state.snap[state.league]);
+    }
+  });
+}
+
+/* ----------------------------- Team page ---------------------------------- */
+function openTeam(id){ state.view="team"; state.teamId=id; route(); }
+function backToLeague(){ state.view="league"; state.teamId=null; route(); }
+
+function renderTeamPage(snap){
+  const def = COLUMNS[state.league];
+  const t = snap.teams.find(x=>x.id===state.teamId);
+  if (!t) return backToLeague();
+  const players = snap.players.filter(p=>p.teamId===t.id);
+
+  const logo = t.logo ? `<img src="${t.logo}" alt="">` : "";
+  const block = (title, rows) => `<div class="block"><h3>${title}</h3>${
+    rows.map(([k,v])=>`<div class="line"><span>${k}</span><span>${v}</span></div>`).join("")}</div>`;
+
+  const offRows = state.league==="nfl"
+    ? [["EPA / play", signed2(t.offense.epaPerPlay)],["Success Rate", pct(t.offense.successRate)],
+       ["Points / G", f1(t.offense.pointsPerGame)],["Offense Rank", "#"+t.offense.rank]]
+    : [["Off Rating", f1(t.offense.offRating)],["Pace", f1(t.offense.pace)],
+       ["TS%", pct(t.offense.tsPct)],["Points / G", f1(t.offense.pointsPerGame)],["Offense Rank","#"+t.offense.rank]];
+  const defRows = state.league==="nfl"
+    ? [["EPA / play", signed2(t.defense.epaPerPlay)],["Success Rate", pct(t.defense.successRate)],
+       ["Points Allowed / G", f1(t.defense.pointsAllowedPerGame)],["Defense Rank","#"+t.defense.rank]]
+    : [["Def Rating", f1(t.defense.defRating)],["Points Allowed / G", f1(t.defense.pointsAllowedPerGame)],
+       ["Defense Rank","#"+t.defense.rank]];
+  const advRows = state.league==="nfl"
+    ? [["Net EPA / play", signed2(t.advanced.netEpaPerPlay)],["Point Diff", signed1(t.advanced.pointDiff)]]
+    : [["Net Rating", signed1(t.advanced.netRating)],["Pace", f1(t.advanced.pace)],["TS%", pct(t.advanced.tsPct)]];
+
+  main.innerHTML = `
+    <button class="back-btn" id="back">← All ${state.league.toUpperCase()} teams</button>
+    <div class="team-hero" style="--team:${t.color}">
+      ${logo}
+      <div><h2>${t.name}</h2><div class="sub">${t.conference}${t.division?" · "+t.division:""}</div></div>
+      <div class="rec"><div class="big">${t.record.w}-${t.record.l}${t.record.t?("-"+t.record.t):""}</div>
+        <div class="sub">${t.record.streak||""} · PCT ${f3(t.record.pct)}</div></div>
+    </div>
+    <div class="stat-blocks">
+      ${block("Offense", offRows)}${block("Defense", defRows)}${block("Advanced", advRows)}
+    </div>
+    <div class="section-title">Players (${players.length})</div>
+    <div class="table-wrap"><table><thead><tr id="phead"></tr></thead><tbody id="pbody"></tbody></table></div>`;
+
+  document.getElementById("back").addEventListener("click", backToLeague);
+  renderPlayerTable(def, players);
+}
+
+let psort = { key:null, dir:-1 };
+function renderPlayerTable(def, players){
+  const cols = [{key:"name",label:"Player",name:true}, ...def.player];
+  if (!psort.key) psort.key = def.player.find(c=>!c.text)?.key || "name";
+
+  document.getElementById("phead").innerHTML = cols.map(c=>{
+    const active = psort.key===c.key;
+    const arrow = active ? `<span class="arrow">${psort.dir<0?"▼":"▲"}</span>` : "";
+    return `<th data-key="${c.key}">${c.label}${arrow}</th>`;
+  }).join("");
+
+  const col = cols.find(c=>c.key===psort.key);
+  const sorted = players.slice().sort((a,b)=>{
+    let va = psort.key==="name"?a.name:col?.get(a);
+    let vb = psort.key==="name"?b.name:col?.get(b);
+    const ea=va==null||va===""; const eb=vb==null||vb==="";
+    if (ea&&eb) return 0; if (ea) return 1; if (eb) return -1;
+    if (typeof va==="string" && isNaN(parseFloat(va))) return va.localeCompare(vb)*psort.dir;
+    return (parseFloat(va)-parseFloat(vb))*psort.dir;
+  });
+
+  const body = document.getElementById("pbody");
+  if (!sorted.length){ body.innerHTML=`<tr><td class="empty" colspan="${cols.length}">No players in snapshot for this team.</td></tr>`; }
+  else body.innerHTML = sorted.map(p=>"<tr>"+cols.map(c=>{
+    if (c.name) return `<td>${p.name}</td>`;
+    const raw=c.get(p); const disp=c.text?(raw??"—"):(c.fmt?c.fmt(raw):(raw??"—"));
+    let cls=""; if (c.sign && typeof raw==="number") cls=raw>=0?"pos":"neg";
+    return `<td class="${cls}">${disp}</td>`;
+  }).join("")+"</tr>").join("");
+
+  document.getElementById("phead").addEventListener("click", e=>{
+    const th=e.target.closest("th"); if(!th) return;
+    const key=th.dataset.key;
+    if (psort.key===key) psort.dir*=-1; else psort={key,dir:key==="name"?1:-1};
+    renderPlayerTable(def, players);
+  });
+}
+
+/* ----------------------------- helpers ------------------------------------ */
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* ----------------------------- tabs + init -------------------------------- */
+document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click", ()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  tab.classList.add("active");
+  state.league=tab.dataset.league; state.view="league"; state.teamId=null;
+  state.filter="all"; state.search=""; state.table="basic"; state.sort={key:"pct",dir:-1};
+  psort={key:null,dir:-1};
+  route();
+}));
+
+route();
+</script>
+</body>
+</html>

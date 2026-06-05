@@ -1,0 +1,13 @@
+{
+  "name": "sports-dashboard-ingest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ingestion layer: pulls real NFL/NBA data from nflverse, stats.nba.com, and ESPN; writes normalized JSON snapshots to ../data.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node build.js",
+    "build:nfl": "node build.js nfl",
+    "build:nba": "node build.js nba"
+  }
+}

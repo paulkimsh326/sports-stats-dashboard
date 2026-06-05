@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-06-05T04:51:43.056Z",
+  "leagues": {
+    "nba": {
+      "season": "2025-26",
+      "teams": 30,
+      "players": 582,
+      "sources": [
+        "stats.nba.com",
+        "ESPN"
+      ]
+    }
+  }
+}
