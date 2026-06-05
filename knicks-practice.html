@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paul's Knicks Project</title>
+  <style>
+    :root {
+      --knicks-blue: #006BB6;
+      --knicks-orange: #F58426;
+      --knicks-silver: #BEC0C2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 2rem 1rem;
+      font-family: "Trebuchet MS", system-ui, -apple-system, sans-serif;
+      background: var(--knicks-blue);
+      color: #fff;
+      transition: background 0.4s ease;
+      text-align: center;
+    }
+
+    /* Logo */
+    .logo {
+      width: 220px;
+      max-width: 80vw;
+      height: auto;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin: 0.25rem 0;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: color 0.3s ease;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.25);
+    }
+
+    #date {
+      font-size: 1.1rem;
+      color: var(--knicks-silver);
+      margin-bottom: 1.5rem;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    button {
+      padding: 1.25rem 2.5rem;
+      font-size: 1.4rem;
+      font-weight: bold;
+      border: 3px solid #fff;
+      border-radius: 12px;
+      background: var(--knicks-orange);
+      color: #fff;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+    button:hover { background: #d96f15; }
+    button:active { transform: scale(0.96); }
+
+    #counter {
+      font-size: 1.25rem;
+      color: var(--knicks-silver);
+      margin-top: 0.5rem;
+    }
+
+    .quote-box {
+      margin-top: 2rem;
+      max-width: 600px;
+      background: rgba(0,0,0,0.25);
+      border-left: 6px solid var(--knicks-orange);
+      border-radius: 8px;
+      padding: 1.5rem 2rem;
+    }
+    .quote-box .label {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+      color: var(--knicks-orange);
+      margin-bottom: 0.75rem;
+    }
+    #quote {
+      font-size: 1.3rem;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    #quoteAuthor {
+      display: block;
+      margin-top: 0.75rem;
+      font-style: normal;
+      font-weight: bold;
+      color: var(--knicks-silver);
+    }
+  </style>
+</head>
+<body>
+  <!-- Knicks-style logo (inline SVG) -->
+  <svg class="logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="New York Knicks logo">
+    <circle cx="100" cy="100" r="96" fill="#006BB6" stroke="#fff" stroke-width="6"/>
+    <circle cx="100" cy="100" r="80" fill="none" stroke="#F58426" stroke-width="4"/>
+    <text x="100" y="62" text-anchor="middle" font-family="Trebuchet MS, sans-serif"
+          font-size="20" font-weight="bold" fill="#F58426" letter-spacing="2">NEW YORK</text>
+    <text x="100" y="118" text-anchor="middle" font-family="Trebuchet MS, sans-serif"
+          font-size="34" font-weight="bold" fill="#fff" letter-spacing="1">KNICKS</text>
+    <text x="100" y="155" text-anchor="middle" font-family="Trebuchet MS, sans-serif"
+          font-size="40" fill="#F58426">🏀</text>
+  </svg>
+
+  <h1 id="title">Paul's First Claude Code Project</h1>
+  <p id="date"></p>
+
+  <div class="buttons">
+    <button id="colorBtn">Change Text Color</button>
+    <button id="bgBtn">Change Background</button>
+    <a href="betting-tracker.html" style="text-decoration:none;">
+      <button type="button">🏀 NBA Betting Tracker</button>
+    </a>
+    <a href="sports-dashboard.html" style="text-decoration:none;">
+      <button type="button">Sports Stats Dashboard</button>
+    </a>
+  </div>
+  <p id="counter">Clicked 0 times</p>
+
+  <div class="quote-box">
+    <div class="label">NBA Quote of the Visit</div>
+    <span id="quote"></span>
+    <span id="quoteAuthor"></span>
+  </div>
+
+  <script>
+    // --- Today's date ---
+    document.getElementById("date").textContent =
+      new Date().toLocaleDateString("en-US", {
+        weekday: "long", year: "numeric", month: "long", day: "numeric"
+      });
+
+    // --- Color cycling (Knicks palette + classics) ---
+    const textColors = ["#F58426", "#ffffff", "#BEC0C2", "#FFD700", "#000000"];
+    const bgColors    = ["#006BB6", "#F58426", "#1d1d1d", "#003366", "#8B0000"];
+    let textIndex = 0, bgIndex = 0, count = 0;
+
+    const title = document.getElementById("title");
+    const counter = document.getElementById("counter");
+
+    document.getElementById("colorBtn").addEventListener("click", () => {
+      textIndex = (textIndex + 1) % textColors.length;
+      title.style.color = textColors[textIndex];
+      bumpCount();
+    });
+
+    document.getElementById("bgBtn").addEventListener("click", () => {
+      bgIndex = (bgIndex + 1) % bgColors.length;
+      document.body.style.background = bgColors[bgIndex];
+      bumpCount();
+    });
+
+    function bumpCount() {
+      count++;
+      counter.textContent = `Clicked ${count} time${count === 1 ? "" : "s"}`;
+    }
+
+    // --- Random NBA quote on each page load ---
+    const quotes = [
+      { text: "I've missed more than 9,000 shots in my career. I've failed over and over and over again in my life. And that is why I succeed.", author: "Michael Jordan" },
+      { text: "Hard work beats talent when talent fails to work hard.", author: "Kevin Durant" },
+      { text: "Everything negative — pressure, challenges — is all an opportunity for me to rise.", author: "Kobe Bryant" },
+      { text: "I don't need 23 to remind me what I'm capable of.", author: "LeBron James" },
+      { text: "Ask not what your teammates can do for you. Ask what you can do for your teammates.", author: "Magic Johnson" },
+      { text: "The strength of the team is each individual member. The strength of each member is the team.", author: "Phil Jackson" },
+      { text: "You have to be able to accept failure to get better.", author: "LeBron James" },
+      { text: "Talent wins games, but teamwork and intelligence win championships.", author: "Michael Jordan" },
+      { text: "There may be people that have more talent than you, but there's no excuse for anyone to work harder than you.", author: "Derek Jeter" },
+      { text: "Champions keep playing until they get it right.", author: "Billie Jean King" }
+    ];
+    const pick = quotes[Math.floor(Math.random() * quotes.length)];
+    document.getElementById("quote").textContent = `“${pick.text}”`;
+    document.getElementById("quoteAuthor").textContent = `— ${pick.author}`;
+  </script>
+</body>
+</html>
